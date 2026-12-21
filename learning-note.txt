@@ -1,4 +1,8 @@
+Resources: https://www.youtube.com/watch?v=JALCoY9MQg8&list=PLdj4o0sjyU_8&index=3&t=18s
+Till watch: 23:46 mins
+
 Day 1 (21/12/26):
 =========================
 What I learnt today =>
-1. 
+1. animate props
+2. x,y and rotate
