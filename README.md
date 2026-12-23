@@ -1,75 +1,53 @@
 # React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React application built with TypeScript and Vite, providing a fast development environment with Hot Module Replacement (HMR) and ESLint integration.
 
-Currently, two official plugins are available:
+## 🚀 Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React** – UI development
+- **TypeScript** – Static typing
+- **Vite** – Development server and build tool
+- **ESLint** – Code quality and linting
+- **PNPM** - A fast, disk-space-efficient JavaScript package manager used to install, manage, and organize project dependencies.
 
-## React Compiler
+## 📚 Study Notes
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Documenting my learning journey, concepts, practical examples, and key takeaways.
 
-## Expanding the ESLint configuration
+| Topic                                       | Description                                                                               |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [Framer Motion with React](./study-note.md) | Learning animation concepts, including `animate`, `initial`, `transition`, and keyframes. |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🔌 Official React Plugins
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Two official Vite plugins are available:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react) – Uses Oxc for Fast Refresh.
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react-swc) – Uses SWC for Fast Refresh.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## ⚙️ React Compiler
 
-```
+The React Compiler is not enabled by default in this template because of its potential impact on development and build performance.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+To enable it, follow the [official React Compiler installation guide](https://react.dev/learn/react-compiler/installation).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🛠️ ESLint Configuration
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+For production applications, consider enabling type-aware ESLint rules using TypeScript ESLint.
 
-```
+Recommended configurations:
+
+- `recommendedTypeChecked`
+- `strictTypeChecked`
+- `stylisticTypeChecked`
+
+You can also install React-specific ESLint plugins:
+
+- [eslint-plugin-react-x](https://www.npmjs.com/package/eslint-plugin-react-x)
+- [eslint-plugin-react-dom](https://www.npmjs.com/package/eslint-plugin-react-dom)
+
+Refer to the [typescript-eslint documentation](https://typescript-eslint.io/) for configuration details.
+
+---
+
+**Learning by building, experimenting, and documenting.**

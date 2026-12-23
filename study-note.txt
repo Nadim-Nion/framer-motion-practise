@@ -1,0 +1,17 @@
+Resources: https://www.youtube.com/watch?v=JALCoY9MQg8&list=PLdj4o0sjyU_8&index=3&t=18s
+Till watch: 23:46 mins
+
+Day 1 (21/12/26):
+=========================
+What I learnt today =>
+1. animate props
+2. Values: x,y and rotate
+
+
+Day2 (23/12/26):
+========================
+What I learnt today =>
+1. transaition property
+2. Values: duration, delay, repeat, timing function(ease)
+3. initial attribute/property
+4. Keyframes
