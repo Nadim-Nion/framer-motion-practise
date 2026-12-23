@@ -3,7 +3,7 @@
 # 🎬 Framer Motion with React — Learning Journal
 
 > **Learning Resource:** [Framer Motion Tutorial – Master React Animations (Sheryians Coding School)](https://www.youtube.com/watch?v=JALCoY9MQg8&list=PLdj4o0sjyU_8&index=3&t=18s)  
-> **Video Progress:** 00:18 – 23:46  
+> **Video Progress:** 00:18 – 43:05  
 > **Technology:** React.js, Framer Motion  
 > **Learning Period:** 21 December 2026 – Present
 
