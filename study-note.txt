@@ -1,17 +1,25 @@
 Resources: https://www.youtube.com/watch?v=JALCoY9MQg8&list=PLdj4o0sjyU_8&index=3&t=18s
 Till watch: 43:05 mins
 
-Day 1 (21/12/26):
+Day-1 (21/12/26):
 =========================
-What I learnt today =>
+What I've learnt today =>
 1. animate props
 2. Values: x,y and rotate
 
 
-Day2 (23/12/26):
+Day-2 (23/12/26):
 ========================
-What I learnt today =>
+What I've learnt today =>
 1. transaition property
 2. Values: duration, delay, repeat, timing function(ease)
 3. initial attribute/property
 4. Keyframes
+
+
+Day-3 (30/12/26):
+============================
+What I've learnt today =>
+1. Hover and Tap animation (whileHover, whileTap)
+2. drag, whileDrag
+3.

@@ -33,14 +33,22 @@ const App = () => {
           ease: "anticipate",
         }}
       /> */}
-      <motion.div className="box"
+      {/* <motion.div className="box"
       animate={{
         x: [0, 800, 800, 0, 0],
         y: [0, 0, 300, 300,0],
         rotate: [0, 360, -360, 0]
       }}
       transition={{duration:4, delay: 1, repeat: Infinity}}
-      >Nion</motion.div>
+      >Nion</motion.div> */}
+      {/*  <motion.div
+        className="box"
+        whileHover={{ backgroundColor: "green" }}
+        whileTap={{ scale: 0.8 }}
+      ></motion.div> */}
+      <motion.div className="box" drag
+      whileDrag={{scale: 0.8}}
+      ></motion.div>
     </div>
   );
 };
