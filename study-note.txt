@@ -22,5 +22,5 @@ Day-3 (30/12/26):
 ============================
 What I've learnt today =>
 1. Hover and Tap animation (whileHover, whileTap)
-2. drag, whileDrag, whileTap, dragDirectionLock, dragConstrains
+2. drag, whileDrag, dragConstraints, dragDirectionLock
 3.
