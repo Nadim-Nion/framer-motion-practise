@@ -46,8 +46,12 @@ const App = () => {
         whileHover={{ backgroundColor: "green" }}
         whileTap={{ scale: 0.8 }}
       ></motion.div> */}
-      <motion.div className="box" drag
-      whileDrag={{scale: 0.8}}
+      <motion.div
+        className="box"
+        drag
+        whileDrag={{ scale: 0.8 }}
+        dragConstraints={{ top: 0, left: 0, right: 1000, bottom: 400 }}
+        dragDirectionLock={true}
       ></motion.div>
     </div>
   );

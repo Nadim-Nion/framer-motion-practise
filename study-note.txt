@@ -1,5 +1,6 @@
 Resources: https://www.youtube.com/watch?v=JALCoY9MQg8&list=PLdj4o0sjyU_8&index=3&t=18s
-Till watch: 43:05 mins
+Till watch: 55:25 mins
+Issues: dragDirectionLock is not working
 
 Day-1 (21/12/26):
 =========================
@@ -21,5 +22,5 @@ Day-3 (30/12/26):
 ============================
 What I've learnt today =>
 1. Hover and Tap animation (whileHover, whileTap)
-2. drag, whileDrag
+2. drag, whileDrag, whileTap, dragDirectionLock, dragConstrains
 3.
