@@ -484,12 +484,12 @@ export default App;
 
 ## 📊 Learning Progress Summary
 
-| Date       | Topics                                                          | Status                 |
-| ---------- | --------------------------------------------------------------- | ---------------------- |
-| 21/12/2026 | Animate, x, y, rotate                                           | ✅ Completed           |
-| 23/12/2026 | Transition, duration, delay, repeat, ease, initial, keyframes   | ✅ Completed           |
-| 30/12/2026 | Hover, tap, drag, whileDrag, dragConstraints, dragDirectionLock | ⚠️ Partially completed |
-| 31/12/2026 | Scroll-based animation, useScroll, scrollYProgress              | ✅ Completed           |
+| Date       | Topics                                                          | Status       |
+| ---------- | --------------------------------------------------------------- | ------------ |
+| 21/12/2026 | Animate, x, y, rotate                                           | ✅ Completed |
+| 23/12/2026 | Transition, duration, delay, repeat, ease, initial, keyframes   | ✅ Completed |
+| 30/12/2026 | Hover, tap, drag, whileDrag, dragConstraints, dragDirectionLock | ✅ Completed |
+| 31/12/2026 | Scroll-based animation, useScroll, scrollYProgress              | ✅ Completed |
 
 ---
 
