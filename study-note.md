@@ -3,9 +3,10 @@
 # 🎬 Framer Motion with React — Learning Journal
 
 > **Learning Resource:** [Framer Motion Tutorial – Master React Animations (Sheryians Coding School)](https://www.youtube.com/watch?v=JALCoY9MQg8&list=PLdj4o0sjyU_8&index=3&t=18s)  
-> **Video Progress:** 00:00 – 55:25  
-> **Technology:** React.js, Framer Motion  
-> **Learning Period:** 21 December 2026 – Present
+> **Video Progress:** 00:00 – 01:11:47 (Completed)  
+> **Technology:** React.js, Motion for React  
+> **Learning Period:** 21 December 2026 – Present  
+> **Study Days:** 4 Days
 
 ---
 
@@ -21,12 +22,12 @@
 
 ### 1. Animate Prop
 
-The `animate` prop defines the target state of a component. Framer Motion automatically animates the component from its current state to the specified values.
+The `animate` prop defines the target state of a component. Motion automatically animates the component from its current state to the specified values.
 
 **Example:**
 
 ```jsx
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 const App = () => {
   return (
@@ -294,7 +295,7 @@ The `dragDirectionLock` prop allows the drag interaction to lock onto one direct
 **How it works:**
 
 1. The user starts dragging the element.
-2. Framer Motion detects the initial drag direction.
+2. Motion detects the initial drag direction.
 3. The element locks onto either the horizontal or vertical direction.
 4. The element cannot freely move in both directions after the lock.
 
@@ -306,11 +307,178 @@ The `dragDirectionLock` prop allows the drag interaction to lock onto one direct
 
 **Things to investigate:**
 
-- Check whether `dragDirectionLock` is correctly added to the `motion` component.
+- Check whether `dragDirectionLock` is correctly added to the Motion component.
 - Verify that `drag` is enabled.
 - Check whether the drag interaction is being interrupted by another pointer or gesture event.
 - Test horizontal and vertical dragging separately.
-- Check the installed Framer Motion version and its API compatibility.
+- Check the installed Motion version and its API compatibility.
+
+---
+
+## 📅 Day 04 — 31 December 2026
+
+### 📚 Topics Covered
+
+1. Scroll-based animations
+2. `useScroll()` hook
+3. Scroll Motion values:
+   - `scrollX`
+   - `scrollY`
+   - `scrollXProgress`
+   - `scrollYProgress`
+   - `scrollXLength`
+   - `scrollYLength`
+
+### 1. Scroll-Based Animations
+
+Scroll-based animations allow us to animate elements based on the user's scrolling behaviour.
+
+For example:
+
+- A progress bar that fills as the user scrolls.
+- An element that moves based on scroll position.
+- An image that scales while scrolling.
+- Content that animates as the user moves through a webpage.
+
+### 2. `useScroll()` Hook
+
+The `useScroll()` hook tracks the scrolling position and returns six Motion values.
+
+**Example:**
+
+```tsx
+import { motion, useScroll } from "motion/react";
+
+const App = () => {
+  const { scrollYProgress } = useScroll();
+
+  return <motion.div className="box-2" style={{ scaleX: scrollYProgress }} />;
+};
+
+export default App;
+```
+
+**How it works:**
+
+1. `useScroll()` tracks the scrolling behaviour.
+2. `scrollYProgress` provides the vertical scroll progress.
+3. The value changes between `0` and `1`.
+4. `scaleX` uses this value to scale the element horizontally.
+
+### 3. Six Motion Values Returned by `useScroll()`
+
+| Motion Value      | Description                                     |
+| ----------------- | ----------------------------------------------- |
+| `scrollX`         | Current horizontal scroll position in pixels.   |
+| `scrollY`         | Current vertical scroll position in pixels.     |
+| `scrollXProgress` | Horizontal scroll progress between `0` and `1`. |
+| `scrollYProgress` | Vertical scroll progress between `0` and `1`.   |
+| `scrollXLength`   | Maximum horizontal scroll distance in pixels.   |
+| `scrollYLength`   | Maximum vertical scroll distance in pixels.     |
+
+### 4. Understanding the Three Groups
+
+**A. Absolute Scroll Position — `scrollX` and `scrollY`**
+
+These values indicate how many pixels the user has scrolled.
+
+For example:
+
+| User Scrolls    | `scrollY` |
+| --------------- | --------: |
+| At the top      |       0px |
+| Scrolls down    |     200px |
+| Scrolls further |     500px |
+| Scrolls further |   1,000px |
+
+**B. Scroll Progress — `scrollXProgress` and `scrollYProgress`**
+
+These values indicate how much of the available scroll distance has been completed.
+
+Formula:
+
+```text
+Scroll Progress = Current Scroll Position / Maximum Scroll Distance
+```
+
+Example:
+
+| Current Scroll | Progress | Percentage |
+| -------------- | -------: | ---------: |
+| 0px            |        0 |         0% |
+| 250px          |     0.25 |        25% |
+| 500px          |      0.5 |        50% |
+| 750px          |     0.75 |        75% |
+| 1,000px        |        1 |       100% |
+
+**C. Maximum Scroll Distance — `scrollXLength` and `scrollYLength`**
+
+These values indicate the maximum distance the user can scroll.
+
+Example:
+
+```text
+Total Content Height = 3,000px
+Viewport Height      = 1,000px
+
+Maximum Scroll Distance = 3,000 - 1,000
+                        = 2,000px
+```
+
+Therefore:
+
+```text
+scrollYLength = 2,000px
+```
+
+### 5. Practical Example — Scroll Progress Bar
+
+```tsx
+import { motion, useScroll } from "motion/react";
+
+const App = () => {
+  const { scrollYProgress } = useScroll();
+
+  return (
+    <>
+      <motion.div
+        className="progress-bar"
+        style={{
+          scaleX: scrollYProgress,
+          transformOrigin: "left",
+        }}
+      />
+
+      <div className="content">{/* Your webpage content */}</div>
+    </>
+  );
+};
+
+export default App;
+```
+
+**CSS:**
+
+```css
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: red;
+  z-index: 999;
+}
+```
+
+**How it works:**
+
+1. Initially, `scrollYProgress` is `0`.
+2. As the user scrolls, the value increases.
+3. The `scaleX` property increases with the scroll progress.
+4. When the user reaches the bottom, the value becomes `1`.
+
+**Key Takeaway:** `useScroll()` allows us to connect a component's animation directly to the user's scrolling behaviour using Motion values.
 
 ---
 
@@ -321,6 +489,7 @@ The `dragDirectionLock` prop allows the drag interaction to lock onto one direct
 | 21/12/2026 | Animate, x, y, rotate                                           | ✅ Completed           |
 | 23/12/2026 | Transition, duration, delay, repeat, ease, initial, keyframes   | ✅ Completed           |
 | 30/12/2026 | Hover, tap, drag, whileDrag, dragConstraints, dragDirectionLock | ⚠️ Partially completed |
+| 31/12/2026 | Scroll-based animation, useScroll, scrollYProgress              | ✅ Completed           |
 
 ---
 
@@ -337,6 +506,10 @@ The `dragDirectionLock` prop allows the drag interaction to lock onto one direct
 9. `whileDrag` changes an element's appearance during dragging.
 10. `dragConstraints` restricts the movement area.
 11. `dragDirectionLock` locks dragging to one direction.
+12. `useScroll()` tracks horizontal and vertical scrolling.
+13. `scrollX` and `scrollY` represent absolute scroll positions.
+14. `scrollXProgress` and `scrollYProgress` represent scroll progress between 0 and 1.
+15. `scrollXLength` and `scrollYLength` represent maximum scroll distances.
 
 ---
 
@@ -345,12 +518,14 @@ The `dragDirectionLock` prop allows the drag interaction to lock onto one direct
 - [Motion for React — Official Documentation](https://motion.dev/docs/react)
 - [React Animation Documentation](https://motion.dev/docs/react-animation)
 - [Drag Animation Documentation](https://motion.dev/docs/react-drag)
+- [Scroll Animation Documentation](https://motion.dev/docs/react-scroll-animations)
+- [Motion Values Documentation](https://motion.dev/docs/react-motion-value)
 - [Framer Motion Tutorial — YouTube](https://www.youtube.com/watch?v=JALCoY9MQg8&list=PLdj4o0sjyU_8&index=3&t=18s)
 
 ---
 
 ## 🎯 Next Learning Goal
 
-Continue exploring Framer Motion and practise implementing the concepts learned so far in small React projects.
+Continue exploring Motion for React and practise implementing the concepts learned so far in small React projects.
 
 **Learning principle:** Don't just watch the tutorials. Rebuild every animation from scratch, experiment with different values, and understand why each property is used.
