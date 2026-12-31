@@ -5,7 +5,7 @@
 > **Learning Resource:** [Framer Motion Tutorial – Master React Animations (Sheryians Coding School)](https://www.youtube.com/watch?v=JALCoY9MQg8&list=PLdj4o0sjyU_8&index=3&t=18s)  
 > **Video Progress:** 00:00 – 01:11:47 (Completed)  
 > **Technology:** React.js, Motion for React  
-> **Learning Period:** 21 December 2026 – Present  
+> **Learning Period:** 21 December 2026 – 31 December 2026  
 > **Study Days:** 4 Days
 
 ---
